@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Tournament Live Scores</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #2b3e50;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+        .container {
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #2b3e50;
+            color: white;
+        }
+        input[type="number"] {
+            width: 60px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #2b3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1a2733;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cricket Tournament Live Scores</h1>
+    </header>
+
+    <div class="container">
+        <h2>Update Scores</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Match</th>
+                    <th>Team A</th>
+                    <th>Runs</th>
+                    <th>Wickets</th>
+                    <th>Team B</th>
+                    <th>Runs</th>
+                    <th>Wickets</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody id="scoreTable">
+                <tr>
+                    <td>Match 1</td>
+                    <td>Team A</td>
+                    <td><input type="number" id="teamARuns1" value="0"></td>
+                    <td><input type="number" id="teamAWickets1" value="0"></td>
+                    <td>Team B</td>
+                    <td><input type="number" id="teamBRuns1" value="0"></td>
+                    <td><input type="number" id="teamBWickets1" value="0"></td>
+                    <td><button onclick="updateScore(1)">Update</button></td>
+                </tr>
+                <!-- Aap aur rows add kar sakte ho -->
+            </tbody>
+        </table>
+
+        <h2>Live Scoreboard</h2>
+        <table id="liveScoreboard">
+            <thead>
+                <tr>
+                    <th>Match</th>
+                    <th>Team A</th>
+                    <th>Runs/Wickets</th>
+                    <th>Team B</th>
+                    <th>Runs/Wickets</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Match 1</td>
+                    <td>Team A</td>
+                    <td id="liveTeamAScore1">0/0</td>
+                    <td>Team B</td>
+                    <td id="liveTeamBScore1">0/0</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function updateScore(matchNumber) {
+            const teamARuns = document.getElementById(`teamARuns${matchNumber}`).value;
+            const teamAWickets = document.getElementById(`teamAWickets${matchNumber}`).value;
+            const teamBRuns = document.getElementById(`teamBRuns${matchNumber}`).value;
+            const teamBWickets = document.getElementById(`teamBWickets${matchNumber}`).value;
+
+            document.getElementById(`liveTeamAScore${matchNumber}`).innerText = `${teamARuns}/${teamAWickets}`;
+            document.getElementById(`liveTeamBScore${matchNumber}`).innerText = `${teamBRuns}/${teamBWickets}`;
+        }
+    </script>
+</body>
+</html>
